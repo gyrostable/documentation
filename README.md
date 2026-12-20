@@ -13,3 +13,7 @@
    ```sh
    npm run docs:dev
    ```
+
+## Hosting
+
+Hosted on Cloudflare Pages at [docs.gyro.finance](https://docs.gyro.finance) (build command: `npm run docs:build`, output directory: `src/.vuepress/dist`).
