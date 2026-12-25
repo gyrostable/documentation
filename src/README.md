@@ -1,6 +1,6 @@
 ---
 home: true
-icon: house
+icon: /icons/house.svg
 
 highlights:
   - header: Gyroscope Documentation
@@ -14,19 +14,19 @@ highlights:
       backgroundSize: "cover"
     features:
       - title: Docs
-        icon: solar:play-bold
+        icon: /icons/play.svg
         details: Click here to get started
         link: /tldr.md
       - title: Audits
-        icon: clipboard-check
+        icon: /icons/clipboard-check.svg
         details: See the audit reports
         link: /audit-reports.md
       - title: Pools
-        icon: cbi:pool-salinty
+        icon: /icons/pools.svg
         details: Gyroscope concentrated liquidity
         link: /pools/concentrated-liquidity-pools.md
       - title: Governance
-        icon: mingcute:government-line
+        icon: /icons/governance.svg
         details: Learn how governance works
         link: /governance/overview.md
       - title: GYD
@@ -34,7 +34,7 @@ highlights:
         details: The Gyro Dollar
         link: /gyd/readme.md
       - title: Deployments
-        icon: mdi:location
+        icon: /icons/location.svg
         details: See contract addresses
         link: /deployed-contracts/README.md
 

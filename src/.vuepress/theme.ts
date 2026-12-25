@@ -122,11 +122,11 @@ export default hopeTheme({
     // },
 
     components: {
-      components: ["Badge", "VPCard", "PDF", "VidStack"],
+      components: ["Badge", "VPCard", "VidStack"],
     },
 
     icon: {
-      prefix: "fa6-solid:",
+      assets: [],
     },
 
     // Install @vuepress/plugin-pwa and uncomment these if you want a PWA

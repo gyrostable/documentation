@@ -1,6 +1,6 @@
 ---
 title: Baz
-icon: circle-info
+icon: /icons/circle-info.svg
 ---
 
 Feature details here.

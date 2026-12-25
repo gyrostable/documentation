@@ -1,6 +1,6 @@
 ---
 title: Foo feature
-icon: lightbulb
+icon: /icons/lightbulb.svg
 ---
 
 ## Introduction

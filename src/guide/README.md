@@ -1,6 +1,6 @@
 ---
 title: Guide
-icon: lightbulb
+icon: /icons/lightbulb.svg
 ---
 
 ## Highlight Features

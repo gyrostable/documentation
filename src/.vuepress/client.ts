@@ -1,0 +1,89 @@
+import { defineComponent, h } from "vue";
+import { defineClientConfig, withBase } from "vuepress/client";
+
+function sanitizePdfPath(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) {
+    return null;
+  }
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\")
+  ) {
+    return null;
+  }
+  try {
+    const parsed = new URL(trimmed, "https://example.invalid");
+    if (parsed.origin !== "https://example.invalid") {
+      return null;
+    }
+    return withBase(trimmed);
+  } catch {
+    return null;
+  }
+}
+
+const SafePdfEmbed = defineComponent({
+  name: "PDF",
+  props: {
+    url: { type: String, required: true },
+    title: { type: String, default: undefined },
+    height: { type: [String, Number], default: "600px" },
+    width: { type: [String, Number], default: "100%" },
+  },
+  setup(props) {
+    return () => {
+      const safeUrl = sanitizePdfPath(props.url);
+      if (!safeUrl) {
+        return null;
+      }
+
+      const fileNameMatch = /\/([^/?#]+)\.pdf/i.exec(props.url);
+      const decodedTitle =
+        props.title ||
+        (fileNameMatch ? decodeURIComponent(fileNameMatch[1]) : "PDF Viewer");
+
+      const cssWidth =
+        typeof props.width === "number" ? `${props.width}px` : props.width;
+      const cssHeight =
+        typeof props.height === "number" ? `${props.height}px` : props.height;
+
+      return h("div", { class: "pdf-viewer-block" }, [
+        h(
+          "div",
+          {
+            class: "pdf-viewer-wrapper",
+            style: { width: cssWidth, height: cssHeight },
+          },
+          [
+            h("iframe", {
+              class: "pdf-viewer",
+              src: safeUrl,
+              title: decodedTitle,
+              loading: "lazy",
+              allow: "fullscreen",
+            }),
+          ]
+        ),
+        h("p", { class: "pdf-viewer-fallback" }, [
+          h(
+            "a",
+            {
+              href: safeUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+            },
+            `Open / Download ${decodedTitle} (PDF)`
+          ),
+        ]),
+      ]);
+    };
+  },
+});
+
+export default defineClientConfig({
+  enhance({ app }) {
+    app.component("PDF", SafePdfEmbed);
+  },
+});

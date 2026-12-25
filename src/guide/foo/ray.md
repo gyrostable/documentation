@@ -1,6 +1,6 @@
 ---
 title: Ray
-icon: circle-info
+icon: /icons/circle-info.svg
 ---
 
 Feature details here.
