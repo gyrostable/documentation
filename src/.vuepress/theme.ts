@@ -125,6 +125,10 @@ export default hopeTheme({
       components: ["Badge", "VPCard", "VidStack"],
     },
 
+    git: {
+      contributors: false,
+    },
+
     icon: {
       assets: [],
     },

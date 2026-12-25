@@ -3,19 +3,36 @@ import { defineClientConfig, withBase } from "vuepress/client";
 
 function sanitizePdfPath(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
-  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) {
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.includes("\\")) {
     return null;
   }
   if (
-    !trimmed.startsWith("/") ||
+    !trimmed.startsWith("/assets/") ||
     trimmed.startsWith("//") ||
-    trimmed.startsWith("/\\")
+    trimmed.includes("?") ||
+    trimmed.includes("#")
+  ) {
+    return null;
+  }
+  const segments = trimmed.slice(1).split("/");
+  if (
+    segments.length !== 2 ||
+    segments[0] !== "assets" ||
+    !segments[1] ||
+    segments[1] === "." ||
+    segments[1] === ".." ||
+    /(%2f|%5c)/i.test(segments[1]) ||
+    !segments[1].toLowerCase().endsWith(".pdf")
   ) {
     return null;
   }
   try {
     const parsed = new URL(trimmed, "https://example.invalid");
-    if (parsed.origin !== "https://example.invalid") {
+    if (
+      parsed.origin !== "https://example.invalid" ||
+      parsed.pathname !== trimmed ||
+      !parsed.pathname.toLowerCase().endsWith(".pdf")
+    ) {
       return null;
     }
     return withBase(trimmed);
