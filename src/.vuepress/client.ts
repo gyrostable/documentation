@@ -21,8 +21,26 @@ function sanitizePdfPath(rawUrl: string): string | null {
     !segments[1] ||
     segments[1] === "." ||
     segments[1] === ".." ||
-    /(%2f|%5c)/i.test(segments[1]) ||
+    /(%2f|%5c|%00)/i.test(segments[1]) ||
     !segments[1].toLowerCase().endsWith(".pdf")
+  ) {
+    return null;
+  }
+  let decodedName: string;
+  try {
+    decodedName = decodeURIComponent(segments[1]);
+  } catch {
+    return null;
+  }
+  if (
+    !decodedName ||
+    decodedName === "." ||
+    decodedName === ".." ||
+    decodedName.includes("/") ||
+    decodedName.includes("\\") ||
+    decodedName.includes("%") ||
+    /[\u0000-\u001F\u007F]/.test(decodedName) ||
+    !decodedName.toLowerCase().endsWith(".pdf")
   ) {
     return null;
   }
