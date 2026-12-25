@@ -40,9 +40,15 @@ const SafePdfEmbed = defineComponent({
       }
 
       const fileNameMatch = /\/([^/?#]+)\.pdf/i.exec(props.url);
-      const decodedTitle =
-        props.title ||
-        (fileNameMatch ? decodeURIComponent(fileNameMatch[1]) : "PDF Viewer");
+      let decodedFileName = "PDF Viewer";
+      if (fileNameMatch) {
+        try {
+          decodedFileName = decodeURIComponent(fileNameMatch[1]);
+        } catch {
+          decodedFileName = fileNameMatch[1];
+        }
+      }
+      const decodedTitle = props.title || decodedFileName;
 
       const cssWidth =
         typeof props.width === "number" ? `${props.width}px` : props.width;
